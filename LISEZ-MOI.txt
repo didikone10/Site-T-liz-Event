@@ -1,0 +1,6 @@
+T'LIZ EVENT — VERSION CORRIGÉE
+
+Ouvrir index.html dans un navigateur. La galerie complète est dans realisations.html.
+Les réalisations sont filtrables par catégorie et sous-catégorie.
+Les photos sont rangées dans images/realisations/ selon leur prestation.
+Aucune capture d'écran informatique n'est utilisée dans la galerie.

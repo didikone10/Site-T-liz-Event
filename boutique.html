@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073D83">
+  <meta name="description" content="Découvrez la boutique T'LIZ EVENT : machines, matériel de pâtisserie, impression alimentaire et accessoires de décoration à Bingerville, Côte d'Ivoire.">
+  <title>Boutique | T'LIZ EVENT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--shop-blue:#073D83;--shop-orange:#F28C28;--shop-ink:#17324f;--shop-muted:#687386;--shop-bg:#f5f7fb;--shop-line:#e4eaf2}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--shop-bg);color:var(--shop-ink)}
+    .header{z-index:1000}
+    .boutique-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:30px;min-height:350px;padding:65px clamp(24px,7vw,100px);background:linear-gradient(120deg,#052958,#073D83);color:#fff}
+    .boutique-hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02)}
+    .boutique-hero-content{position:relative;z-index:1;max-width:680px}.shop-eyebrow{display:inline-block;color:#ffc477;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+    .boutique-hero h1{margin:15px 0;font:700 clamp(36px,4.5vw,58px)/1.12 Georgia,serif}.boutique-hero h1 span{display:block;color:var(--shop-orange);font-style:italic}.boutique-hero p{max-width:610px;color:#e2eaf5;line-height:1.8;font-size:16px}
+    .shop-hero-button{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:14px 23px;border-radius:30px;background:var(--shop-orange);color:#fff;text-decoration:none;font-weight:700;transition:.25s}.shop-hero-button:hover{background:#fff;color:var(--shop-blue);transform:translateY(-2px)}
+    .boutique-hero-art{position:relative;z-index:1;display:grid;place-items:center;min-height:200px;color:rgba(255,255,255,.18);font-size:clamp(100px,14vw,175px)}
+    .shop-catalogue{max-width:1320px;margin:auto;padding:70px clamp(18px,4vw,55px) 65px}.shop-heading{text-align:center;margin-bottom:32px}.shop-heading .shop-eyebrow{color:var(--shop-orange)}.shop-heading h2{margin:10px 0;color:var(--shop-blue);font:700 clamp(28px,3vw,39px) Georgia,serif}.shop-heading p{margin:0;color:var(--shop-muted)}
+    .shop-search{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto 25px;padding:0 19px;height:52px;background:#fff;border:1px solid var(--shop-line);border-radius:30px;box-shadow:0 5px 18px rgba(7,61,131,.04)}.shop-search i{color:var(--shop-blue)}.shop-search input{width:100%;height:100%;border:0;outline:0;background:transparent;font:inherit;color:var(--shop-ink)}
+    .shop-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}.shop-filter{border:1px solid #d9e2ee;border-radius:25px;padding:10px 17px;background:#fff;color:var(--shop-blue);font-weight:700;cursor:pointer;transition:.2s}.shop-filter:hover,.shop-filter.active{background:var(--shop-blue);border-color:var(--shop-blue);color:#fff}
+    .shop-result-count{margin:0 0 15px;color:var(--shop-muted);font-size:13px}.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.shop-card{overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(7,61,131,.06);border-radius:17px;box-shadow:0 8px 25px rgba(7,61,131,.055);transition:transform .25s,box-shadow .25s}.shop-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(7,61,131,.12)}
+    .shop-card-image{position:relative;height:225px;display:grid;place-items:center;overflow:hidden;background:#fff}.shop-card-image img{width:100%;height:100%;padding:10px;object-fit:contain;transition:transform .35s}.shop-card:hover .shop-card-image img{transform:scale(1.045)}.shop-card-tag{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:20px;background:var(--shop-orange);color:#fff;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+    .shop-card-body{display:flex;flex:1;flex-direction:column;padding:17px}.shop-card-category{color:var(--shop-orange);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.shop-card h3{min-height:44px;margin:8px 0;color:var(--shop-blue);font-size:16px;line-height:1.4}.shop-price{margin:0 0 15px;color:var(--shop-blue);font-size:17px;font-weight:800}.shop-price.to-confirm{font-size:14px;color:var(--shop-muted);font-weight:600}.shop-order{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;margin-top:auto;padding:11px;border:0;border-radius:25px;background:var(--shop-orange);color:#fff;font-weight:700;cursor:pointer;transition:.2s}.shop-order:hover{background:var(--shop-blue)}.shop-empty{padding:35px;text-align:center;color:var(--shop-muted)}[hidden]{display:none!important}
+    .shop-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:48px clamp(20px,7vw,90px);background:#fff;text-align:center}.shop-benefit i{color:var(--shop-orange);font-size:29px}.shop-benefit h3{margin:10px 0 5px;color:var(--shop-blue);font-size:17px}.shop-benefit p{margin:0;color:var(--shop-muted);font-size:13px}
+    @media(max-width:1050px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:760px){.boutique-hero{grid-template-columns:1fr;min-height:0;padding:52px 7%}.boutique-hero-art{display:none}.shop-catalogue{padding:52px 5%}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.shop-card-image{height:165px}.shop-card-body{padding:12px}.shop-card h3{font-size:14px;min-height:55px}.shop-price{font-size:15px}.shop-order{font-size:12px;padding:10px 5px}.shop-benefits{grid-template-columns:1fr;gap:28px}}
+    @media(max-width:380px){.shop-grid{grid-template-columns:1fr}.shop-card-image{height:220px}}
+    /* AMÉLIORATION DES CARTES PRODUITS */
+
+/* Supprimer la répétition de la catégorie sous la photo */
+.shop-card-category {
+    display: none;
+}
+
+/* Uniformiser les zones des images */
+.shop-card-image {
+    height: 220px;
+    padding: 8px;
+    background: #fff;
+}
+
+.shop-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+}
+
+/* Aligner les informations des produits */
+.shop-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.shop-card h3 {
+    min-height: 48px;
+    margin: 8px 0 12px;
+    line-height: 1.4;
+}
+
+/* Uniformiser l'espace réservé aux prix */
+.shop-price {
+    min-height: 25px;
+    margin: 0 0 15px;
+}
+
+/* Garder les boutons alignés en bas */
+.shop-order {
+    margin-top: auto;
+    min-height: 42px;
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 760px) {
+    .shop-card-image {
+        height: 165px;
+    }
+
+    .shop-card-body {
+        padding: 12px;
+    }
+}
+/* ZOOM DES PHOTOS PRODUITS */
+.shop-card-image img {
+    cursor: zoom-in;
+}
+
+.image-zoom {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, 0.88);
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.image-zoom.active {
+    display: flex;
+}
+
+.image-zoom img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+    animation: zoomIn 0.25s ease;
+}
+
+.image-zoom-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+/* PANIER D'ACHAT */
+.cart-floating {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border: 0;
+    border-radius: 35px;
+    background: #073D83;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+}
+
+.cart-floating span {
+    background: #F28C28;
+    padding: 4px 9px;
+    border-radius: 50%;
+}
+
+.cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2998;
+    background: rgba(0,0,0,.5);
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    z-index: 2999;
+    width: min(420px, 100%);
+    height: 100vh;
+    padding: 22px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    transition: right .3s ease;
+    box-shadow: -5px 0 25px rgba(0,0,0,.15);
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-overlay.open {
+    display: block;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.cart-header h2 {
+    color: #073D83;
+    font-size: 21px;
+}
+
+.cart-header button {
+    border: 0;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #687386;
+    margin-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item h4 {
+    margin: 0 0 7px;
+    color: #073D83;
+}
+
+.cart-item p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.cart-quantity button,
+.cart-remove {
+    border: 0;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 5px 9px;
+}
+
+.cart-quantity button {
+    background: #edf2f8;
+    color: #073D83;
+}
+
+.cart-remove {
+    background: #fff0ed;
+    color: #c0392b;
+    align-self: center;
+}
+
+.cart-footer {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+#cartTotal {
+    font-size: 19px;
+    font-weight: 800;
+    color: #073D83;
+}
+
+#cartNotice {
+    font-size: 12px;
+    color: #687386;
+}
+
+#whatsappOrder {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 25px;
+    background: #25D366;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#whatsappOrder:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media(max-width: 600px) {
+    .cart-floating {
+        right: 15px;
+        bottom: 15px;
+        padding: 12px 17px;
+    }
+}
+/* PRESENTATION DES PRODUITS DANS LE PANIER */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-image {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: #f5f7fb;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.cart-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-details h4 {
+    color: #073D83;
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.cart-unit-price {
+    font-size: 12px;
+    color: #687386;
+    margin: 4px 0;
+}
+
+.cart-subtotal {
+    font-size: 13px;
+    font-weight: 800;
+    color: #F28C28;
+    margin: 4px 0;
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 9px;
+}
+/* BOUTON VIDER LE PANIER */
+#clearCart {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e74c3c;
+    border-radius: 25px;
+    background: white;
+    color: #e74c3c;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#clearCart:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+#clearCart:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+/* FORMULAIRE CLIENT */
+.customer-form {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.customer-form h3 {
+    color: #073D83;
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.customer-form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #17324f;
+}
+
+.customer-form input,
+.customer-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.customer-form input:focus,
+.customer-form textarea:focus {
+    border-color: #073D83;
+    box-shadow: 0 0 0 2px rgba(7,61,131,.08);
+}
+
+.customer-form textarea {
+    min-height: 65px;
+    resize: vertical;
+}
+  </style>
+</head>
+<body>
+<!-- FENÊTRE DE ZOOM DES IMAGES -->
+<div class="image-zoom" id="imageZoom">
+    <button class="image-zoom-close" id="closeZoom">&times;</button>
+    <img src="" alt="Photo du produit agrandie" id="zoomedImage">
+</div>
+<header class="header" id="header">
+  <a class="logo" href="index.html"><img src="images/logo-tliz.png" alt="T'LIZ EVENT"></a>
+  <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <nav class="navbar" id="navbar" aria-label="Navigation principale">
+    <a href="index.html#accueil">Accueil</a>
+    <a href="index.html#apropos">À propos</a>
+    <div class="dropdown"><a href="index.html#patisserie">Pâtisserie <i class="fas fa-chevron-down"></i></a><div class="dropdown-content">
+      <a href="realisations.html?categorie=patisserie&amp;sous-categorie=anniversaire-enfants">Gâteaux d'anniversaire – Enfants</a>
+      <a href="realisations.html?categorie=patisserie&amp;sous-categorie=anniversaire-adultes">Gâteaux d'anniversaire – Adultes</a>
+      <a href="realisations.html?categorie=patisserie&amp;sous-categorie=mariage-traditionnel">Gâteaux de mariage – Traditionnel</a>
+      <a href="realisations.html?categorie=patisserie&amp;sous-categorie=mariage-moderne">Gâteaux de mariage – Moderne</a>
+      <a href="realisations.html?categorie=patisserie&amp;sous-categorie=bapteme">Gâteaux de baptême</a>
+    </div></div>
+    <div class="dropdown"><a href="index.html#mignardises">Mignardises <i class="fas fa-chevron-down"></i></a><div class="dropdown-content">
+      <a href="realisations.html?categorie=mignardises&amp;sous-categorie=box-mignardises">Box de mignardises</a>
+      <a href="realisations.html?categorie=mignardises&amp;sous-categorie=buffet-mignardises">Buffets de mignardises</a>
+    </div></div>
+    <div class="dropdown"><a href="index.html#decoration">Décoration <i class="fas fa-chevron-down"></i></a><div class="dropdown-content">
+      <a href="realisations.html?categorie=decoration&amp;sous-categorie=decoration-anniversaire">Décoration d'anniversaire</a>
+      <a href="realisations.html?categorie=decoration&amp;sous-categorie=decoration-mariage">Décoration de mariage</a>
+    </div></div>
+    <a href="realisations.html?categorie=formation">Formation</a>
+    <a class="active boutique-link" href="boutique.html"><span>Boutique</span> <i class="fas fa-shopping-cart"></i></a>
+    <a href="index.html#contact">Contact</a>
+    <a class="whatsapp-btn" href="https://wa.me/2250707467192" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Activer le mode sombre"><i class="fas fa-moon"></i></button>
+  </nav>
+</header>
+
+<main>
+  <section class="boutique-hero">
+    <div class="boutique-hero-content">
+      <span class="shop-eyebrow">LA BOUTIQUE T'LIZ EVENT</span>
+      <h1>Tout pour créer,<span>innover et sublimer.</span></h1>
+      <p>Découvrez notre sélection de machines, matériel de pâtisserie, produits alimentaires, impression alimentaire et accessoires de décoration pour donner vie à vos créations.</p>
+      <a class="shop-hero-button" href="#catalogue">Explorer la boutique <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="boutique-hero-art" aria-hidden="true"><i class="fas fa-store"></i></div>
+  </section>
+
+  <section class="shop-catalogue" id="catalogue">
+    <div class="shop-heading"><span class="shop-eyebrow">NOTRE SÉLECTION</span><h2>Découvrez nos produits</h2><p>Du matériel et des produits pour accompagner vos réalisations.</p></div>
+    <label class="shop-search"><i class="fas fa-search" aria-hidden="true"></i><input id="shop-search-input" type="search" placeholder="Rechercher un produit..." aria-label="Rechercher un produit"></label>
+    <div class="shop-filters" aria-label="Filtrer les produits">
+      <button class="shop-filter active" type="button" data-filter="all">Tout voir</button>
+      <button class="shop-filter" type="button" data-filter="machines">Machines</button>
+      <button class="shop-filter" type="button" data-filter="impression-alimentaire">Impression alimentaire</button>
+      <button class="shop-filter" type="button" data-filter="patisserie">Pâtisserie</button>
+      <button class="shop-filter" type="button" data-filter="decoration">Décoration</button>
+      <button class="shop-filter" type="button" data-filter="articles-fete">Articles de fête</button>
+    </div>
+    <p class="shop-result-count" id="shop-result-count" aria-live="polite"></p>
+    <div class="shop-grid" id="shop-grid">
+              <article class="shop-card" data-category="machines" data-name="machine à pop-corn">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/machine-popcorn.jpeg" alt="Machine à pop-corn" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Machine à pop-corn</h3>
+                <p class="shop-price to-confirm">Prix à confirmer</p>
+                <button class="shop-order" type="button" data-product="Machine à pop-corn">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="machines" data-name="machine à barbe à papa">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/machine-barbe-a-papa.jpeg" alt="Machine à barbe à papa" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Machine à barbe à papa</h3>
+                <p class="shop-price to-confirm">Prix à confirmer</p>
+                <button class="shop-order" type="button" data-product="Machine à barbe à papa">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="machines" data-name="appareil de cuisson multi-empreintes">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/gaufrier-multi-empreintes.jpeg" alt="Appareil de cuisson multi-empreintes" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Appareil de cuisson multi-empreintes</h3>
+                <p class="shop-price to-confirm">Prix à confirmer</p>
+                <button class="shop-order" type="button" data-product="Appareil de cuisson multi-empreintes">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="machines" data-name="batteur électrique nasco">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/appareil-sandwich-nasco.jpeg" alt="Batteur électrique NASCO" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Batteur électrique NASCO</h3>
+                <p class="shop-price">15 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Batteur électrique NASCO">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="machines" data-name="appareil à popcakes">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/appareil-popcakes.jpeg" alt="Appareil à popcakes" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Appareil à popcakes</h3>
+                <p class="shop-price">18 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Appareil à popcakes">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="machines" data-name="appareil à donuts">
+            <div class="shop-card-image">
+                <img src="images/machines/machines/appareil-donuts.jpeg" alt="Appareil à donuts" loading="lazy">
+                <span class="shop-card-tag">Machines</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Machines</span>
+                <h3>Appareil à donuts</h3>
+                <p class="shop-price">18 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Appareil à donuts">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="impression-alimentaire" data-name="kit imprimante alimentaire">
+            <div class="shop-card-image">
+                <img src="images/machines/impression-alimentaire/kit-imprimante-alimentaire.jpeg" alt="Kit imprimante alimentaire" loading="lazy">
+                <span class="shop-card-tag">Impression</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Impression alimentaire</span>
+                <h3>Kit imprimante alimentaire</h3>
+                <p class="shop-price">230 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Kit imprimante alimentaire">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="impression-alimentaire" data-name="encres alimentaires comestibles">
+            <div class="shop-card-image">
+                <img src="images/machines/impression-alimentaire/encres-comestibles.jpeg" alt="Encres alimentaires comestibles" loading="lazy">
+                <span class="shop-card-tag">Impression</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Impression alimentaire</span>
+                <h3>Encres alimentaires comestibles</h3>
+                <p class="shop-price">30 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Encres alimentaires comestibles">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="patisserie" data-name="pépites de chocolat noir">
+            <div class="shop-card-image">
+                <img src="images/machines/patisserie/pepites-chocolat-noir.jpeg" alt="Pépites de chocolat noir" loading="lazy">
+                <span class="shop-card-tag">Pâtisserie</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Pâtisserie</span>
+                <h3>Pépites de chocolat noir</h3>
+                <p class="shop-price">1 800 FCFA</p>
+                <button class="shop-order" type="button" data-product="Pépites de chocolat noir">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="patisserie" data-name="glucose alimentaire">
+            <div class="shop-card-image">
+                <img src="images/machines/patisserie/glucose-alimentaire.jpeg" alt="Glucose alimentaire" loading="lazy">
+                <span class="shop-card-tag">Pâtisserie</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Pâtisserie</span>
+                <h3>Glucose alimentaire</h3>
+                <p class="shop-price">1 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Glucose alimentaire">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="patisserie" data-name="colorants alimentaires">
+            <div class="shop-card-image">
+                <img src="images/machines/patisserie/colorants-alimentaires.jpeg" alt="Colorants alimentaires" loading="lazy">
+                <span class="shop-card-tag">Pâtisserie</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Pâtisserie</span>
+                <h3>Colorants alimentaires</h3>
+                <p class="shop-price to-confirm">Prix à confirmer</p>
+                <button class="shop-order" type="button" data-product="Colorants alimentaires">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="patisserie" data-name="poudre de cacao">
+            <div class="shop-card-image">
+                <img src="images/machines/patisserie/poudre-cacao.jpeg" alt="Poudre de cacao" loading="lazy">
+                <span class="shop-card-tag">Pâtisserie</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Pâtisserie</span>
+                <h3>Poudre de cacao</h3>
+               <p class="shop-price">750 FCFA</p>
+                <button class="shop-order" type="button" data-product="Poudre de cacao">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="patisserie" data-name="perles décoratives alimentaires">
+            <div class="shop-card-image">
+                <img src="images/machines/patisserie/perles-sucre-decoratives.jpeg" alt="Perles décoratives alimentaires" loading="lazy">
+                <span class="shop-card-tag">Pâtisserie</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Pâtisserie</span>
+                <h3>Perles décoratives alimentaires</h3>
+                <p class="shop-price">7 500 FCFA</p>
+                <button class="shop-order" type="button" data-product="Perles décoratives alimentaires">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="decoration" data-name="pompe électrique à ballons">
+            <div class="shop-card-image">
+                <img src="images/machines/decoration/pompe-electrique-ballons.jpeg" alt="Pompe électrique à ballons" loading="lazy">
+                <span class="shop-card-tag">Décoration</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Décoration</span>
+                <h3>Pompe électrique à ballons</h3>
+                <p class="shop-price">10 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Pompe électrique à ballons">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="decoration" data-name="support décoratif mr mrs">
+            <div class="shop-card-image">
+                <img src="images/machines/decoration/support-mr-mrs.jpeg" alt="Support décoratif Mr et Mrs" loading="lazy">
+                <span class="shop-card-tag">Décoration</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Décoration</span>
+                <h3>Support décoratif Mr &amp; Mrs</h3>
+                <p class="shop-price">10 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Support décoratif Mr & Mrs">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="decoration" data-name="supports de présentation dorés">
+            <div class="shop-card-image">
+                <img src="images/machines/decoration/supports-presentation-dore.jpeg" alt="Supports de présentation dorés" loading="lazy">
+                <span class="shop-card-tag">Décoration</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Décoration</span>
+                <h3>Supports de présentation dorés</h3>
+                <p class="shop-price">10 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Supports de présentation dorés">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="articles-fete" data-name="cartes d'invitation">
+            <div class="shop-card-image">
+                <img src="images/machines/articles-fete/cartes-invitation.jpeg" alt="Cartes d'invitation" loading="lazy">
+                <span class="shop-card-tag">Articles de fête</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Articles de fête</span>
+                <h3>Cartes d'invitation</h3>
+                <p class="shop-price">350 FCFA / unité</p>
+                <button class="shop-order" type="button" data-product="Cartes d'invitation">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+              <article class="shop-card" data-category="articles-fete" data-name="articles d'anniversaire">
+            <div class="shop-card-image">
+                <img src="images/machines/articles-fete/articles-anniversaire.jpeg" alt="Articles d'anniversaire" loading="lazy">
+                <span class="shop-card-tag">Articles de fête</span>
+            </div>
+            <div class="shop-card-body">
+                <span class="shop-card-category">Articles de fête</span>
+                <h3>Articles d'anniversaire</h3>
+                <p class="shop-price">5 000 FCFA</p>
+                <button class="shop-order" type="button" data-product="Articles d'anniversaire">
+                    <i class="fab fa-whatsapp">
+                    </i> Commander</button>
+                </div>
+            </article>
+    </div>
+    <!-- PANIER D'ACHAT -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-panel" id="cartPanel" aria-label="Mon panier">
+    <div class="cart-header">
+        <h2><i class="fas fa-shopping-bag"></i> Mon panier</h2>
+        <button type="button" id="closeCart" aria-label="Fermer">&times;</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        <p class="cart-empty">Votre panier est vide.</p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="customer-form">
+    <h3>Vos informations</h3>
+
+    <label for="customerName">Nom et prénom *</label>
+    <input type="text" id="customerName" placeholder="Votre nom complet" required>
+
+    <label for="customerPhone">Téléphone *</label>
+    <input type="tel" id="customerPhone" placeholder="Ex : 0700000000" required>
+
+    <label for="customerCity">Commune *</label>
+    <input type="text" id="customerCity" placeholder="Ex : Bingerville" required>
+
+    <label for="customerAddress">Adresse de livraison</label>
+    <textarea id="customerAddress" placeholder="Quartier, rue ou indication pour vous retrouver"></textarea>
+</div>
+    <p id="cartTotal">Total : 0 FCFA</p>
+    <p id="cartNotice"></p>
+
+    <button type="button" id="clearCart">
+        <i class="fas fa-trash"></i> Vider le panier
+    </button>
+
+    <button type="button" id="whatsappOrder">
+        <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+    </button>
+</div>
+</aside>
+
+<button type="button" class="cart-floating" id="openCart">
+    <i class="fas fa-shopping-cart"></i>
+    Mon panier <span id="cartCount">0</span>
+</button>
+    <p class="shop-empty" id="shop-empty" hidden>Aucun produit ne correspond à votre recherche.</p>
+  </section>
+
+  <section class="shop-benefits">
+    <div class="shop-benefit"><i class="fas fa-box-open"></i><h3>Une sélection pratique</h3><p>Du matériel et des produits pour vos créations.</p></div>
+    <div class="shop-benefit"><i class="fab fa-whatsapp"></i><h3>Commande facile</h3><p>Contactez-nous directement sur WhatsApp.</p></div>
+    <div class="shop-benefit"><i class="fas fa-headset"></i><h3>Conseils et informations</h3><p>Nous vous renseignons sur les produits et disponibilités.</p></div>
+  </section>
+</main>
+
+<!-- Le pied de page commun du site peut être conservé ici depuis index.html -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand"><img src="images/logo-tliz.png" alt="Logo T'LIZ EVENT"><p>T'LIZ EVENT vous accompagne dans vos projets de pâtisserie, décoration et équipement.</p><p class="footer-since">À vos côtés depuis 2022.</p></div>
+    <div class="footer-links"><h3>Navigation</h3><a href="index.html#accueil">Accueil</a><a href="index.html#apropos">À propos</a><a href="realisations.html">Réalisations</a><a href="boutique.html">Boutique</a><a href="index.html#contact">Contact</a></div>
+    <div class="footer-contact"><h3>Nos coordonnées</h3><p><i class="fas fa-phone"></i> +225 07 07 46 71 92</p><p><i class="fas fa-envelope"></i> teelize@gmail.com</p><p><i class="fas fa-map-marker-alt"></i> Bingerville, Côte d'Ivoire</p></div>
+    <div class="footer-social"><h3>Suivez-nous</h3><div class="social-icons"><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61564964938221" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a><a aria-label="WhatsApp" href="https://wa.me/2250707467192" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a></div><p>Restons connectés.</p></div>
+  </div>
+  <div class="footer-bottom"><p>© <span id="current-year">2026</span> T'LIZ EVENT. Tous droits réservés.</p><p>Conçu avec passion.</p></div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  // Recherche et filtres du catalogue
+  const shopCards = [...document.querySelectorAll('.shop-card')];
+  const shopSearch = document.getElementById('shop-search-input');
+  const shopFilters = [...document.querySelectorAll('.shop-filter')];
+  const shopCount = document.getElementById('shop-result-count');
+  const shopEmpty = document.getElementById('shop-empty');
+  let activeCategory = 'all';
+
+  function filterShopProducts() {
+    const query = shopSearch.value.trim().toLocaleLowerCase('fr');
+    let visible = 0;
+    shopCards.forEach(card => {
+      const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const textMatch = card.dataset.name.toLocaleLowerCase('fr').includes(query);
+      const show = categoryMatch && textMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    shopCount.textContent = `${visible} produit${visible > 1 ? 's' : ''} affiché${visible > 1 ? 's' : ''}`;
+    shopEmpty.hidden = visible !== 0;
+  }
+
+  shopFilters.forEach(button => button.addEventListener('click', () => {
+    shopFilters.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    activeCategory = button.dataset.filter;
+    filterShopProducts();
+  }));
+  shopSearch.addEventListener('input', filterShopProducts);
+
+  // Prépare une demande WhatsApp pour chaque produit
+  // GESTION DU PANIER
+// Récupérer le panier sauvegardé
+let cart = [];
+
+try {
+    cart = JSON.parse(localStorage.getItem('tliz_cart')) || [];
+} catch (error) {
+    cart = [];
+}
+const cartPanel = document.getElementById('cartPanel');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartItems = document.getElementById('cartItems');
+const cartCount = document.getElementById('cartCount');
+const cartTotal = document.getElementById('cartTotal');
+const cartNotice = document.getElementById('cartNotice');
+
+function openCart() {
+    cartPanel.classList.add('open');
+    cartOverlay.classList.add('open');
+}
+
+function closeCart() {
+    cartPanel.classList.remove('open');
+    cartOverlay.classList.remove('open');
+}
+
+document.getElementById('openCart').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+// Transformer les boutons Commander en Ajouter au panier
+document.querySelectorAll('.shop-order').forEach(button => {
+    button.innerHTML = '<i class="fas fa-cart-plus"></i> Ajouter au panier';
+
+    button.addEventListener('click', () => {
+        const card = button.closest('.shop-card');
+const name = button.dataset.product;
+const image = card.querySelector('.shop-card-image img').getAttribute('src');
+const priceText = card.querySelector('.shop-price').textContent;
+const price = priceText.toLowerCase().includes('confirmer')
+    ? null
+    : Number(priceText.replace(/\D/g, ''));
+
+        const existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+            name,
+            image,
+            price,
+            quantity: 1
+        });
+        }
+
+        renderCart();
+        openCart();
+    });
+});
+
+// Afficher le contenu du panier
+function renderCart() {
+    // Sauvegarder automatiquement le panier
+localStorage.setItem('tliz_cart', JSON.stringify(cart));
+    cartItems.innerHTML = '';
+
+    let total = 0;
+    let count = 0;
+    let unknownPrices = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="cart-empty">Votre panier est vide.</p>';
+    }
+
+    cart.forEach((item, index) => {
+        count += item.quantity;
+
+        if (item.price === null) {
+            unknownPrices++;
+        } else {
+            total += item.price * item.quantity;
+        }
+
+        const line = document.createElement('div');
+line.className = 'cart-item';
+
+const unitPrice = item.price === null
+    ? 'Prix à confirmer'
+    : item.price.toLocaleString('fr-FR') + ' FCFA';
+
+const subtotal = item.price === null
+    ? 'À confirmer'
+    : (item.price * item.quantity).toLocaleString('fr-FR') + ' FCFA';
+
+line.innerHTML = `
+    <img class="cart-item-image" src="${item.image}" alt="${item.name}">
+
+    <div class="cart-item-details">
+        <h4>${item.name}</h4>
+
+        <p class="cart-unit-price">
+            Prix unitaire : ${unitPrice}
+        </p>
+
+        <p class="cart-subtotal">
+            Sous-total : ${subtotal}
+        </p>
+
+        <div class="cart-quantity">
+            <button type="button" data-action="minus" data-index="${index}">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" data-action="plus" data-index="${index}">+</button>
+        </div>
+    </div>
+
+    <button class="cart-remove" type="button" data-action="remove" data-index="${index}">
+        <i class="fas fa-trash"></i>
+    </button>
+`;
+
+cartItems.appendChild(line);
+    });
+
+    cartCount.textContent = count;
+    cartTotal.textContent = 'Total connu : ' + total.toLocaleString('fr-FR') + ' FCFA';
+
+    cartNotice.textContent = unknownPrices
+        ? unknownPrices + ' produit(s) avec prix à confirmer.'
+        : '';
+
+    document.getElementById('whatsappOrder').disabled = cart.length === 0;
+    document.getElementById('clearCart').disabled = cart.length === 0;
+}
+// VIDER COMPLETEMENT LE PANIER
+document.getElementById('clearCart').addEventListener('click', () => {
+
+    if (cart.length === 0) return;
+
+    const confirmation = confirm(
+        'Voulez-vous vraiment supprimer tous les produits de votre panier ?'
+    );
+
+    if (confirmation) {
+        cart = [];
+        renderCart();
+    }
+});
+// Modifier les quantités et supprimer les produits
+cartItems.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+
+    const index = Number(button.dataset.index);
+    const action = button.dataset.action;
+
+    if (action === 'plus') cart[index].quantity++;
+    if (action === 'minus') cart[index].quantity--;
+    if (action === 'remove' || cart[index]?.quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+});
+
+// Envoyer la commande sur WhatsApp
+document.getElementById('whatsappOrder').addEventListener('click', () => {
+    if (cart.length === 0) return;
+
+    // Récupération des informations du client
+    const customerName = document.getElementById('customerName').value.trim();
+    const customerPhone = document.getElementById('customerPhone').value.trim();
+    const customerCity = document.getElementById('customerCity').value.trim();
+    const customerAddress = document.getElementById('customerAddress').value.trim();
+
+    // Vérification des champs obligatoires
+    if (!customerName || !customerPhone || !customerCity) {
+        alert('Veuillez renseigner votre nom, votre téléphone et votre commune.');
+        return;
+    }
+
+    // Vérification du numéro de téléphone
+    if (!/^[0-9+\s().-]{8,20}$/.test(customerPhone)) {
+        alert('Veuillez saisir un numéro de téléphone valide.');
+        return;
+    }
+
+    // Préparation du message WhatsApp
+    let message = `Bonjour T'LIZ EVENT !
+
+Je souhaite passer une commande.
+
+INFORMATIONS DU CLIENT
+Nom : ${customerName}
+Téléphone : ${customerPhone}
+Commune : ${customerCity}
+Adresse : ${customerAddress || 'À préciser'}
+
+PRODUITS COMMANDÉS
+`;
+
+    cart.forEach(item => {
+        message += `- ${item.name} x ${item.quantity}`;
+
+        if (item.price === null) {
+            message += ' (prix à confirmer)';
+        } else {
+            message += ` : ${(item.price * item.quantity).toLocaleString('fr-FR')} FCFA`;
+        }
+
+        message += '\n';
+    });
+
+    const total = cart.reduce((sum, item) => {
+        return sum + (item.price === null ? 0 : item.price * item.quantity);
+    }, 0);
+
+    message += `\nTotal des prix connus : ${total.toLocaleString('fr-FR')} FCFA`;
+    message += "\n\nMerci de me confirmer la disponibilité et les prix définitifs.";
+
+    window.open(
+        `https://wa.me/2250707467192?text=${encodeURIComponent(message)}`,
+        '_blank'
+    );
+});
+
+  // Année automatique dans le pied de page
+  const year = document.getElementById('current-year');
+  if (year) year.textContent = new Date().getFullYear();
+  filterShopProducts();
+  renderCart();
+  // ZOOM DES PHOTOS PRODUITS
+const imageZoom = document.getElementById('imageZoom');
+const zoomedImage = document.getElementById('zoomedImage');
+const closeZoom = document.getElementById('closeZoom');
+
+document.querySelectorAll('.shop-card-image img').forEach(img => {
+    img.addEventListener('click', () => {
+        zoomedImage.src = img.src;
+        zoomedImage.alt = img.alt;
+        imageZoom.classList.add('active');
+    });
+});
+
+closeZoom.addEventListener('click', () => {
+    imageZoom.classList.remove('active');
+});
+
+imageZoom.addEventListener('click', (event) => {
+    if (event.target === imageZoom) {
+        imageZoom.classList.remove('active');
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        imageZoom.classList.remove('active');
+    }
+});
+</script>
+</body>
+</html>
